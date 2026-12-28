@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 1 · 03 — AI Career Research Assistant (Tavily)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #3b82f6; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 280px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 1 · 03 — AI Career Research Assistant (Tavily)</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:21:54.411Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/career/analyze</span>
+            <span class="title">Backend Developer (India, Fresher)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 18921ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;JavaScript&quot;,
+    &quot;Node.js&quot;,
+    &quot;Express&quot;,
+    &quot;MongoDB&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;Based on the job market analysis for entry-level/fresher Backend Developer positions in India, here is a structured evaluation of your profile and a targeted 4-week learning roadmap.\n\n---\n\n### 1. Current Market Requirements from Search\n*Note: The following insights are derived from a sample of recent entry-level job postings and internship listings for Node.js / Backend Developer roles in India.*\n\n* **Core Technical Stack:** Strong proficiency in JavaScript (ES6+), Node.js, Express.js, and MongoDB (or MySQL). \n* **API Development:** Ability to design, develop, and test clean, secure RESTful APIs following standard HTTP methods and status codes.\n* **Architecture &amp; Principles:** Understanding of asynchronous programming, event-driven architecture, promises, callbacks, and robust error handling.\n* **Security &amp; Authentication:** Knowledge of JWT (JSON Web Tokens), authentication, authorization, and basic web/API security principles.\n* **Tooling &amp; Collaboration:** Familiarity with Git version control, GitHub workflow, and basic deployment/hosting concepts.\n\n---\n\n### 2. Existing Strengths (Matched Against Current Skills)\n* **Language &amp; Runtime:** You already possess **JavaScript**, **Node.js**, and **Express**, which forms the core technical foundation demanded by the vast majority of fresher Node/MERN backend listings.\n* **Database Fundamentals:** Your experience with **MongoDB** covers the prominent NoSQL database requirements seen in entry-level requirements.\n\n---\n\n### 3. Skill Gaps and Priorities\nTo transition from a foundational skillset to interview-ready status, you need to bridge the following gaps:\n1. **API Security &amp; Authentication:** Implementing secure user registration, password hashing (e.g., bcrypt), and JWT-based authentication/authorization middleware.\n2. **Advanced Database Operations &amp; Validation:** Moving beyond basic queries to use Mongoose schemas, data validation, database indexing, and handling population/relationships.\n3. **Robust Error Handling &amp; Structure:** Writing production-grade code with centralized error handling middleware, environment variables (`dotenv`), and modular MVC (Model-View-Controller) architecture.\n4. **Version Control &amp; Testing:** Practical usage of Git/GitHub for branching workflows and basic API testing using tools like Postman.\n\n---\n\n### 4. Learning Roadmap (4 Weeks)\n\n#### **Week 1: Production Architecture &amp; Modular MVC Design**\n* **Focus:** Re-structuring codebases for scalability and maintainability.\n* **Key Tasks:**\n  * Refactor basic Express apps into a clean MVC (Model, View/Routes, Controller, Services) structure.\n  * Implement environment configuration securely using `dotenv`.\n  * Set up centralized error-handling middleware to catch and format API errors cleanly.\n  * Practice Git commands: branching, committing, merging, and pushing to GitHub.\n\n#### **Week 2: Advanced MongoDB &amp; Mongoose Modeling**\n* **Focus:** Data validation, security, and structuring relationships.\n* **Key Tasks:**\n  * Master Mongoose schemas, types, and strict validation rules.\n  * Implement data relationships using `.populate()` (references vs. embedding).\n  * Optimize queries with basic indexing and sorting.\n  * Learn data sanitization techniques to prevent NoSQL injection.\n\n#### **Week 3: Authentication, Authorization &amp; Security**\n* **Focus:** Securing endpoints and managing user sessions.\n* **Key Tasks:**\n  * Build a secure User registration and login flow.\n  * Implement password hashing using `bcrypt`.\n  * Generate, sign, and verify JSON Web Tokens (JWT) for session management.\n  * Create protected routes via custom Express middleware.\n\n#### **Week 4: API Testing, Integration &amp; Portfolio Polish**\n* **Focus:** Testing, documentation, and preparing for applications.\n* **Key Tasks:**\n  * Thoroughly test all API endpoints using Postman (handling status codes, query parameters, request bodies).\n  * Deploy your backend application to a cloud host (e.g., Render, Vercel, or Railway) connected to a cloud MongoDB Atlas instance.\n  * Write a comprehensive, professional `README.md` on GitHub documenting your project endpoints and environment variables.\n\n---\n\n### 5. Practical Project Recommendations\nBuild and deploy **one or two** of the following capstone projects to showcase on your resume:\n1. **Secure Blog / Content Management API:** \n   * Features: User authentication (JWT), role-based permissions (Admin vs. Author), CRUD operations for posts, category filtering, pagination, and comment nested sub-documents.\n2. **E-Commerce Inventory &amp; Order Backend:**\n   * Features: Product catalog management with search/filters, secure cart and order processing using MongoDB transactions/relationships, and user profile management.\n\n---\n\n### 6. Source URLs Retrieved Through Search\n* [JobLeads - Junior Node.js Developer (India)](https://www.jobleads.com/in/job/junior-backend-developer-node-js--india--ed78a9858262f9f81929257244d20f0bf)\n* [Placement India - MongoDB Fresher Jobs](https://www.placementindia.com/job-search/mongodb-fresher-jobs.htm)\n* [Indeed - Backend Developer Fresher Node.js Jobs (Noida/India)](https://in.indeed.com/q-backend-developer-fresher,-nodejs-l-noida,-uttar-pradesh-jobs.html)\n* [MyInternships - Node.js Developer Fresher India](https://myinternships.in/fresher-jobs/node-js-developer-fresher)\n* [Talynce - Backend Developer Remote India](https://talynce.com/jobs/backend-developer-remote-india-21416592)&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/career/analyze</span>
+            <span class="title">AI Engineer (no AI skills, empty array)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 7134ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;targetRole&quot;: &quot;AI Engineer&quot;,
+  &quot;currentSkills&quot;: [],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;Bangalore&quot;,
+  &quot;weeksAvailable&quot;: 4
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;Based on the job market data retrieved for Fresher AI Engineer roles in Bangalore, here is a comprehensive analysis and an intensive 4-week learning roadmap tailored to your profile.\n\n---\n\n### 1. Current Market Requirements from Search\n*Note: The following requirements are observed from a small sample of recent job listings in Bangalore (such as AMETEK, SFJ Business Solutions, and Wipro L1 roles). They represent current trends rather than an exhaustive market census.*\n\n* **Core Programming:** Strong proficiency in **Python** is universally mandatory. Some enterprise or specialized computer vision tracks also look for C++ or Java.\n* **Foundational AI/ML Knowledge:** Solid understanding of Machine Learning concepts, basic algorithms, and deep learning frameworks (PyTorch or TensorFlow).\n* **Modern Generative AI &amp; LLMs:** Growing demand for familiarity with Large Language Models (LLMs), Generative AI, Hugging Face libraries, and **RAG (Retrieval-Augmented Generation)** architectures.\n* **Practical Portfolio &amp; Projects:** Because these are entry-level/fresher roles, companies heavily weigh practical project portfolios, hackathons, or internships over strict prior work experience.\n* **Tooling &amp; APIs:** Exposure to APIs (OpenAI, Claude, Gemini) and workflow tools (Git, SQL).\n\n---\n\n### 2. Existing Strengths\n* **Current Skills Listed:** None (beginner level). \n* **Identified Advantage:** Starting from scratch gives you a clean slate to focus 100% of your limited 4-week window on the highest-yield, modern stack (Python + Generative AI / LLM workflows) rather than unlearning legacy frameworks.\n\n---\n\n### 3. Skill Gaps and Priorities\nGiven the compressed 4-week timeline for a fresher, you cannot master every machine learning math theory from scratch. Your priorities must be **applied AI engineering**:\n1. **Gap 1: Python Programming &amp; Scripting** (Priority: High) – Required to write any AI/automation logic.\n2. **Gap 2: Core Machine Learning &amp; API Basics** (Priority: High) – Understanding how models process data and interact via APIs.\n3. **Gap 3: Modern GenAI &amp; RAG Frameworks** (Priority: High) – The fastest differentiator for freshers entering the Bangalore market right now.\n4. **Gap 4: Version Control &amp; Portfolio Building** (Priority: Medium) – Git and GitHub to showcase your work.\n\n---\n\n### 4. Learning Roadmap (4 Weeks)\n\n* **Week 1: Python Fundamentals &amp; Data Structures**\n  * *Goals:* Master Python syntax, functions, error handling, lists/dictionaries, and basic file handling.\n  * *Action:* Complete a crash course in Python and practice writing small automation scripts. Learn basic Git and GitHub commands for code versioning.\n\n* **Week 2: Core Data Libraries &amp; API Integration**\n  * *Goals:* Learn how to handle data and call external intelligence.\n  * *Action:* Learn `requests` library to fetch data, handle JSON payloads, and integrate LLM APIs (e.g., OpenAI, Google Gemini, or Anthropic Claude). Understand basic SQL queries.\n\n* **Week 3: Applied Generative AI &amp; RAG Concepts**\n  * *Goals:* Grasp how modern AI applications are built using vectors and retrieval systems.\n  * *Action:* Learn the basics of LangChain or LlamaIndex. Build a simple script that reads a local text file, chunks it, embeds it, and queries it using an LLM (Retrieval-Augmented Generation).\n\n* **Week 4: Portfolio Project &amp; Deployment**\n  * *Goals:* Package your learnings into a cohesive project repository.\n  * *Action:* Clean up your GitHub profile, document your RAG/GenAI project with a clear `README.md`, record a short demo video or write a post, and prepare your resume highlighting this practical project.\n\n---\n\n### 5. Practical Project Recommendations\n* **Project Title:** *Personal Knowledge RAG Assistant*\n* **Description:** Build a Python application that takes a folder of your notes or PDF documents, creates a vector embedding store, and lets a user ask questions about the documents using an LLM API.\n* **Tech Stack:** Python, LangChain/LlamaIndex, Hugging Face embeddings (or OpenAI API), and ChromaDB (vector database).\n* **Why it fits the market:** Aligns directly with the GenAI and RAG competencies highlighted in current Bangalore fresher job postings.\n\n---\n\n### 6. Source URLs Actually Retrieved Through Search\n* [Fresher AI Engineer at AMETEK in Bangalore | Hirecept Careers](https://hirecept.com/quick-openings/ai-engineer-fresher-bangalore)\n* [AI Engineer Freshers Wanted Bengaluru | SFJ Business Solutions Pvt. Ltd. on LinkedIn](https://www.linkedin.com/posts/sfj-business-solutions-pvt-ltd-_hiring-aiengineer-freshersjobs-activity-7538896374583627777-93JE)\n* [Junior AI Engineer Opportunity in Bangalore by Mohan Nayak on LinkedIn](https://www.linkedin.com/posts/mohan-nayak-49954392_sharing-an-exciting-opportunity-for-freshers-activity-7529975674929995776-qsbq)\n* [AI Engineer L1 Fresher Job in Bangalore at Wipro via Internshala](https://internshala.com/job/detail/ai-engineer-l1-job-in-bangalore-at-wipro1778566418)\n* [Software Engineer Fresher AI Engineer Job Vacancies in Bengaluru on Indeed](https://in.indeed.com/q-software-engineer-fresher-ai-engineer-l-bengaluru,-karnataka-jobs.html)&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/career/analyze</span>
+            <span class="title">Frontend Developer (React skills)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 8226ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;targetRole&quot;: &quot;Frontend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;HTML&quot;,
+    &quot;CSS&quot;,
+    &quot;React&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;### 1. Current Market Requirements from Search\nBased on recent fresher frontend developer job postings and market analysis in India (retrieved via search):\n* **Core Technical Stack:** JavaScript (ES6+) is a primary bottleneck requirement appearing in the vast majority of listings, alongside HTML5, CSS3, and React.js (or alternative frameworks like Angular/Vue). \n* **Ecosystem Tools &amp; APIs:** Git/GitHub version control, REST API integration, JSON handling, and responsive design principles are consistently demanded.\n* **Proof of Work:** Listings frequently emphasize GitHub profiles (approx. 36.8%) and project portfolios (approx. 20.7%) over mere certifications.\n* **Caveat:** *The observations above reflect a sample of current online job board postings and reports in India and may vary based on specific company tech stacks, enterprise vs. startup culture, and localized hiring trends.*\n\n---\n\n### 2. Existing Strengths (Matched Against `currentSkills`)\n* **HTML &amp; CSS:** You possess the foundational markup and styling base needed to structure static pages and implement basic responsive layouts.\n* **React:** Having React in your toolkit puts you ahead of basic HTML/CSS freshers, matching the framework requirement heavily emphasized in Indian job listings.\n\n---\n\n### 3. Skill Gaps and Priorities\n* **JavaScript Fundamentals (Highest Priority):** React relies heavily on modern JavaScript (ES6+ concepts like closures, array methods, async/await, promises, and destructuring). Without strong vanilla JS, framework debugging becomes difficult.\n* **Git &amp; GitHub Workflow:** Essential for tracking code changes, collaborating, and showcasing proof-of-work repositories on your resume.\n* **REST API Integration:** Modern frontend apps require fetching data from backend servers; handling asynchronous API calls is a recurring job requirement.\n* **Styling Tools / Responsive Frameworks:** Familiarity with utility classes (e.g., Tailwind CSS) or component libraries (e.g., Bootstrap) speeds up UI implementation.\n\n---\n\n### 4. Learning Roadmap (4 Weeks)\n\n* **Week 1: Modern JavaScript Deep Dive (ES6+)**\n  * *Focus:* Arrow functions, template literals, destructuring, spread/rest operators, array methods (`map`, `filter`, `reduce`), and asynchronous JavaScript (`async/await`, Promises).\n  * *Goal:* Bridge any logic gaps in vanilla JavaScript to write cleaner React code.\n\n* **Week 2: Version Control &amp; API Integration**\n  * *Focus:* Git commands (`init`, `add`, `commit`, `push`, `branch`, `merge`) and GitHub portfolio setup. Learn how to use `fetch` or `Axios` to consume public REST APIs and handle loading/error states in React.\n  * *Goal:* Be comfortable pushing clean code repositories and fetching live data into a React application.\n\n* **Week 3: Advanced React Concepts &amp; Styling**\n  * *Focus:* Deepen React knowledge (Hooks like `useState`, `useEffect`, custom hooks, and component lifecycle management). Introduce Tailwind CSS or Bootstrap for rapid, responsive UI design.\n  * *Goal:* Build a multi-page or multi-view dynamic React application with structured styling.\n\n* **Week 4: Portfolio Polish, Testing &amp; Deployment**\n  * *Focus:* Debugging, performance optimization, writing professional `README.md` files for GitHub, and deploying your web apps via Vercel or Netlify.\n  * *Goal:* Finalize at least 2 complete, deployable projects ready to feature on your resume.\n\n---\n\n### 5. Practical Project Recommendations\n* **Project 1: Dynamic Weather or Movie Search App**\n  * *Description:* A React application that fetches live data from a public REST API (e.g., OpenWeather or TMDB API), features live search filtering, error handling, and responsive card layouts styled with Tailwind CSS.\n  * *Why it helps:* Demonstrates API integration, asynchronous JavaScript handling, React state management, and responsive design.\n* **Project 2: Task Tracker / E-Commerce Product Catalog with Local Storage**\n  * *Description:* A dashboard application where users can add, filter, sort, and persist data using React Hooks and browser local storage or a mock backend.\n  * *Why it helps:* Highlights component modularity, complex state manipulation, and clean GitHub commit history.\n\n---\n\n### 6. Source URLs Actually Retrieved Through Search\n* [75 Front End Developer Fresher Job Vacancies in India | Indeed](https://in.indeed.com/front-end-developer-fresher-jobs-in-India)\n* [100+ Frontend Web Developer Fresher Jobs | Latest Vacancies in India](https://www.placementindia.com/job-search/front-end-web-developer-fresher-jobs.htm)\n* [Fresher - Front End Developer at gravitix tech in Hyderabad, India](https://www.foundit.in/job/fresher-front-end-developer-gravitix-tech-hyderabad-secunderabad-telangana-52952816)\n* [Front-End Developer Jobs for Freshers in India: 661 Listings | Studojo](https://studojo.com/reports/frontend-developer-jobs-for-freshers-india-2026)\n* [Fresher Frontend Engineer Job in TantranZm | Shine.com](https://www.shine.com/jobs/fresher-frontend-engineer/tantranzm/19579274)&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/career/analyze</span>
+            <span class="title">Missing targetRole (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 2ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;currentSkills&quot;: [
+    &quot;Node.js&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;targetRole must be a non-empty string&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/career/analyze</span>
+            <span class="title">Invalid currentSkills type (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 1ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: &quot;Node.js&quot;,
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;currentSkills must be an array of non-empty strings (empty array allowed)&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER & TOOL EXECUTION LOGS</div><pre>Career Research Assistant running on http://localhost:3003
+[Tool Executed] tavily_search {&quot;query&quot;:&quot;fresher backend developer job requirements India skills nodejs express mongodb&quot;}
+[Tool Executed] tavily_search {&quot;query&quot;:&quot;Fresher AI Engineer jobs requirements Bangalore&quot;}
+[Tool Executed] tavily_search {&quot;query&quot;:&quot;fresher frontend developer job requirements skills India&quot;}
+</pre></section>
+</body>
+</html>

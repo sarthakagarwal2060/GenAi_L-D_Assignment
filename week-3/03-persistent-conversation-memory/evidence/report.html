@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 3 · 03 — Persistent AI Conversation History (MongoDB Atlas + Restart)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #6366f1; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #a5b4fc; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 260px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 3 · 03 — Persistent AI Conversation History (MongoDB Atlas + Restart)</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:23:52.979Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/ai/chat</span>
+            <span class="title">Turn 1 (creates Conversation + 2 Messages)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 5810ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;prompt&quot;: &quot;My name is Alex and I am learning Express middleware.&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;response&quot;: &quot;Nice to meet you, Alex! Express middleware is a fundamental concept to master when building Node.js applications. \n\nHow can I help you with it today? Are you looking for a high-level overview, trying to understand how `next()` works, or working on writing your own custom middleware?&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/ai/chat</span>
+            <span class="title">Turn 2 (retains title, adds 2 Messages)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 911ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;prompt&quot;: &quot;Give a one-line example of middleware.&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;response&quot;: &quot;Here is a simple one-line example of logging middleware:\n\n`const logger = (req, res, next) =&gt; { console.log(`${req.method} ${req.url}`); next(); };`&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">GET</span>
+            <span class="path">/api/conversations</span>
+            <span class="title">List conversations after restart</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 27ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>(no body)</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">[
+  {
+    &quot;id&quot;: &quot;persist-ev-1798467815125&quot;,
+    &quot;title&quot;: &quot;My name is Alex and I am learning Express middleware.&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-28T14:23:43.041Z&quot;
+  }
+]</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">GET</span>
+            <span class="path">/api/conversations/persist-ev-1798467815125/messages</span>
+            <span class="title">Fetch messages after restart</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 83ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>(no body)</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;My name is Alex and I am learning Express middleware.&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;Nice to meet you, Alex! Express middleware is a fundamental concept to master when building Node.js applications. \n\nHow can I help you with it today? Are you looking for a high-level overview, trying to understand how `next()` works, or working on writing your own custom middleware?&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;Give a one-line example of middleware.&quot;
+    },
+    {
+      &quot;role&quot;: &quot;assistant&quot;,
+      &quot;content&quot;: &quot;Here is a simple one-line example of logging middleware:\n\n`const logger = (req, res, next) =&gt; { console.log(`${req.method} ${req.url}`); next(); };`&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/ai/chat</span>
+            <span class="title">Turn 3 after restart (recalls Alex &amp; middleware)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 8166ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;prompt&quot;: &quot;What is my name and what topic am I learning?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;persist-ev-1798467815125&quot;,
+  &quot;response&quot;: &quot;Your name is Alex, and you are learning Express middleware.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">GET</span>
+            <span class="path">/api/conversations/does-not-exist-xyz/messages</span>
+            <span class="title">Unknown conversationId (negative 404)</span>
+          </div>
+          <span class="badge warn">HTTP 404 · 24ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>(no body)</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;Conversation not found&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER / DEMO LOGS</div><pre>[RUN 1]
+MongoDB connected: test
+Persistent Memory API listening on http://localhost:3013
+
+--- SIMULATED FULL PROCESS RESTART ---
+[RUN 2]
+MongoDB connected: test
+Persistent Memory API listening on http://localhost:3013
+</pre></section>
+</body>
+</html>

@@ -85,7 +85,11 @@ export function createExpenseTools(expenseList, budget) {
         "Bonus tool to add a new in-memory expense record in INR. Only set authorized=true when the user explicitly instructed to add the expense.",
       schema: z.object({
         category: z.string().trim().min(1).describe("Expense category"),
-        amount: z.number().finite().positive().describe("Positive expense amount in INR"),
+        amount: z
+          .number()
+          .finite()
+          .min(0.01)
+          .describe("Positive expense amount in INR"),
         authorized: z.boolean().describe("Must be true only after explicit user confirmation"),
       }),
     },

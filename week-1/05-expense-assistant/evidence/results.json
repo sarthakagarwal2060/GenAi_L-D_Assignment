@@ -1,0 +1,84 @@
+{
+  "title": "Week 1 · 05 — AI Smart Expense Assistant",
+  "results": [
+    {
+      "name": "Total spent",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "How much have I spent in total?"
+      },
+      "status": 200,
+      "durationMs": 3041,
+      "response": {
+        "response": "You have spent a total of ₹13,500 across 10 recorded expenses this month."
+      }
+    },
+    {
+      "name": "Food category total",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "How much did I spend on food?"
+      },
+      "status": 200,
+      "durationMs": 6059,
+      "response": {
+        "response": "You spent INR 2,200 on food across 3 transactions."
+      }
+    },
+    {
+      "name": "Highest category + remaining budget",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "Where am I spending the most money and how much budget is left?"
+      },
+      "status": 200,
+      "durationMs": 8065,
+      "response": {
+        "response": "You are spending the most money on **shopping**, with a total of **INR 5,500**. \n\nAs for your budget status:\n- **Total Monthly Budget:** INR 20,000\n- **Total Spent:** INR 13,500\n- **Remaining Budget:** INR 6,500"
+      }
+    },
+    {
+      "name": "Proposed INR 8,000 purchase",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "Can I spend another INR 8,000 this month?"
+      },
+      "status": 200,
+      "durationMs": 8366,
+      "response": {
+        "response": "No, you cannot spend another INR 8,000 this month. \n\nYour current monthly budget is INR 20,000, and you have already spent INR 13,500, leaving you with a remaining balance of INR 6,500. A new expense of INR 8,000 would exceed your remaining budget by INR 1,500, bringing your projected balance to a deficit of INR 1,500."
+      }
+    },
+    {
+      "name": "Unknown category (rent)",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "How much did I spend on rent?"
+      },
+      "status": 200,
+      "durationMs": 1869,
+      "response": {
+        "response": "There are no recorded expenses for rent in your account."
+      }
+    },
+    {
+      "name": "Empty prompt (negative 400)",
+      "method": "POST",
+      "path": "/expenses/chat",
+      "body": {
+        "prompt": "   "
+      },
+      "status": 400,
+      "durationMs": 2,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      }
+    }
+  ],
+  "logs": "Smart Expense Assistant running on http://localhost:3005\n[Tool Executed] get_total_expenses {}\n[Tool Executed] get_category_expenses category=\"food\"\n[Tool Executed] get_expense_breakdown {}\n[Tool Executed] get_budget_status proposedAmount=none\n[Tool Executed] get_budget_status proposedAmount=8000\n[Tool Executed] get_category_expenses category=\"rent\"\n"
+}

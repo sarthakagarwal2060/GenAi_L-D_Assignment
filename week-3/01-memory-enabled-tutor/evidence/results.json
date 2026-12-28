@@ -1,0 +1,103 @@
+{
+  "title": "Week 3 · 01 — Memory-Enabled Coding Tutor (Map)",
+  "results": [
+    {
+      "name": "Chat A turn 1 (set JavaScript)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-A",
+        "prompt": "My preferred language is JavaScript. Remember that."
+      },
+      "status": 200,
+      "durationMs": 3528,
+      "response": {
+        "conversationId": "chat-A",
+        "response": "Got it! I've noted that your preferred language is JavaScript. \n\nWhenever you're ready, let me know what you'd like to learn or if you have any coding questions!"
+      }
+    },
+    {
+      "name": "Chat B turn 1 (set Python)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-B",
+        "prompt": "My preferred language is Python. Remember that."
+      },
+      "status": 200,
+      "durationMs": 922,
+      "response": {
+        "conversationId": "chat-B",
+        "response": "Got it! I've noted that your preferred language is Python. \n\nWhenever you're ready, let me know what you'd like to learn or if you have any questions!"
+      }
+    },
+    {
+      "name": "Chat A recall (should say JavaScript)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-A",
+        "prompt": "Which language did I say I prefer?"
+      },
+      "status": 200,
+      "durationMs": 4052,
+      "response": {
+        "conversationId": "chat-A",
+        "response": "You said your preferred language is JavaScript!"
+      }
+    },
+    {
+      "name": "Chat B recall (should say Python)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-B",
+        "prompt": "Which language did I say I prefer?"
+      },
+      "status": 200,
+      "durationMs": 703,
+      "response": {
+        "conversationId": "chat-B",
+        "response": "You said you prefer Python!"
+      }
+    },
+    {
+      "name": "Delete Chat A only",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/chat-A",
+      "status": 204,
+      "durationMs": 2,
+      "response": ""
+    },
+    {
+      "name": "Chat B still recalls Python",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "chat-B",
+        "prompt": "Do you still remember my preferred language?"
+      },
+      "status": 200,
+      "durationMs": 2877,
+      "response": {
+        "conversationId": "chat-B",
+        "response": "Yes, I do! Your preferred language is Python."
+      }
+    },
+    {
+      "name": "Invalid conversationId (negative 400)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "bad id!",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "durationMs": 1,
+      "response": {
+        "error": "conversationId must be 1-100 characters (letters, digits, hyphens, underscores)"
+      }
+    }
+  ],
+  "logs": "=== STAGE 1: STATELESS REQUEST PAYLOADS ===\n\nTurn 1 messages sent to LLM: [\n  {\n    \"role\": \"system\",\n    \"content\": \"You are a patient, clear coding tutor helping beginners learn programming concepts.\\n\\nRULES:\\n- Explain concepts simply with small, accurate code examples when helpful.\\n- Use prior conversation messages provided in this request to resolve follow-ups like \\\"explain the previous example again\\\" or \\\"which language do I prefer?\\\".\\n- Keep answers concise and grounded in the conversation context. Do not invent facts.\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"My preferred language is JavaScript. Explain closures briefly.\"\n  }\n]\n\nTurn 2 messages sent to LLM: [\n  {\n    \"role\": \"system\",\n    \"content\": \"You are a patient, clear coding tutor helping beginners learn programming concepts.\\n\\nRULES:\\n- Explain concepts simply with small, accurate code examples when helpful.\\n- Use prior conversation messages provided in this request to resolve follow-ups like \\\"explain the previous example again\\\" or \\\"which language do I prefer?\\\".\\n- Keep answers concise and grounded in the conversation context. Do not invent facts.\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"Which language did I just say I prefer, and simplify the previous example?\"\n  }\n]\n\nObservation: Turn 2 contains NO prior user/assistant messages, so the LLM cannot recall JavaScript or the previous example.\n\n=== STAGE 2: GLOBAL SHARED ARRAY (LEAKAGE RISK) ===\n\nMessages sent for Chat B: [\n  {\n    \"role\": \"system\",\n    \"content\": \"You are a patient, clear coding tutor helping beginners learn programming concepts.\\n\\nRULES:\\n- Explain concepts simply with small, accurate code examples when helpful.\\n- Use prior conversation messages provided in this request to resolve follow-ups like \\\"explain the previous example again\\\" or \\\"which language do I prefer?\\\".\\n- Keep answers concise and grounded in the conversation context. Do not invent facts.\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"[Chat A] My preferred language is JavaScript.\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": \"Great! I'll use JavaScript examples.\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"[Chat B] Which language do I prefer?\"\n  }\n]\n\nObservation: Chat A's JavaScript preference leaked into Chat B because both share one global array! Stage 3 fixes this with Map<conversationId, messages[]>.\n\nMemory-Enabled Tutor running on http://localhost:3011\n"
+}

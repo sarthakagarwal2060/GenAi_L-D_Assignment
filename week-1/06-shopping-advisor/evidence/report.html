@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 1 · 06 — AI Shopping Advisor &amp; Market Comparison</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #3b82f6; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 280px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 1 · 06 — AI Shopping Advisor &amp; Market Comparison</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:25:05.541Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">Internal price (MacBook Air)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 23602ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;What is the price of MacBook Air in your store?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;The price of the MacBook Air in our store is **₹90,000**. We currently have 3 units in stock (16GB RAM model).&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">Stock check (Dell Inspiron)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 7935ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Is Dell Inspiron available right now?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;The Dell Inspiron is currently in our store catalogue, but it is **out of stock** (stock count: 0) and cannot be purchased right now.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">Recommend 16GB laptop &lt;= 60,000</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 7811ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Recommend an available laptop within 60000 with at least 16GB RAM.&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;Based on your requirements of a laptop under ₹60,000 with at least 16GB of RAM, here is the available option in our store:\n\n* **ASUS Vivobook**\n  * **Price:** ₹55,000\n  * **RAM:** 16GB\n  * **Stock Status:** In Stock (5 units available)\n  * **Category:** Laptop\n\n*(Note: The Dell Inspiron also matches the specifications with 16GB RAM at ₹60,000, but it is currently **out of stock** and cannot be purchased immediately.)* \n\nWould you like to proceed with the ASUS Vivobook or check for any accessories to go with it?&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">Online comparison (ASUS Vivobook + Tavily)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 5111ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Compare ASUS Vivobook in your store with current online prices in India.&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;Here is a comparison between the ASUS Vivobook available in our store and current online listings in India:\n\n### **Store Price (Internal Catalogue)**\n* **Product:** ASUS Vivobook\n* **Category:** Laptop\n* **RAM:** 16GB\n* **Price:** ₹55,000\n* **Stock Status:** In stock (5 units available)\n\n---\n\n### **External Online Listings (India)**\nOnline retail pricing for various ASUS Vivobook models and configurations across platforms like Flipkart, Amazon, and the ASUS e-shop generally ranges depending on the specific series (e.g., standard Vivobook, Vivobook S, Vivobook Flip, and OLED variants):\n* **Vivobook 15 Touch / Standard Models:** Often found starting around ₹49,990 to ₹67,990 depending on specifications [Source: [Times Now](https://www.timesnownews.com/technology-science/asus-india-launches-zenbook-14-flip-oled-vivobook-s-14-flip-and-vivobook-15-specs-price-and-availability-article-93317022)].\n* **Vivobook S Series &amp; OLED Variants:** Typically range higher from roughly ₹69,990 up to ₹131,990 depending on the generation and display type [Sources: [FoneArena](https://www.fonearena.com/blog/456587/asus-vivobook-s-16-s-16-oled-vivobook-s-14-price-india-features.html), [Passionate in Marketing](https://www.passionateinmarketing.com?p=728978)].\n\n*Note: Because internal product catalogue names (such as \&quot;ASUS Vivobook\&quot;) are broad and lack exact SKU, processor (CPU), or storage (SSD) identifiers, external online prices may not represent an exact like-for-like configuration comparison.*&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">General question (no tool needed)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 2542ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;What is an operating system?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;An operating system (OS) is the foundational software that manages a computer's hardware and software resources. It acts as an intermediary between users/applications and the physical computer hardware. \n\nKey functions of an operating system include:\n* **Hardware Management:** Controlling and coordinating hardware components such as the CPU, memory, storage devices, and input/output peripherals (like keyboards, mice, and displays).\n* **Process Management:** Allocating CPU time to various running applications and ensuring they operate smoothly without interfering with one another.\n* **Memory Management:** Tracking primary memory (RAM) usage, allocating and deallocating memory space as applications open and close.\n* **File System Organization:** Managing how data is stored, retrieved, and organized on storage drives (such as SSDs and HDDs).\n* **User Interface:** Providing either a Graphical User Interface (GUI) with windows, icons, and menus, or a Command-Line Interface (CLI) for users to interact with the system.\n\nCommon examples of operating systems include Microsoft Windows, macOS, Linux, Android, and iOS.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/shopping/chat</span>
+            <span class="title">Empty prompt (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 2ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;prompt must be a non-empty string&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER & TOOL EXECUTION LOGS</div><pre>Shopping Advisor running on http://localhost:3006
+[Tool Executed] search_product productName=&quot;MacBook Air&quot;
+[Agent Tool Call] search_product {&quot;productName&quot;:&quot;MacBook Air&quot;}
+[Tool Executed] check_stock productName=&quot;Dell Inspiron&quot;
+[Agent Tool Call] check_stock {&quot;productName&quot;:&quot;Dell Inspiron&quot;}
+[Tool Executed] filter_products category=&quot;laptop&quot; maxPrice=60000 minRamGB=16
+[Agent Tool Call] filter_products {&quot;minRamGB&quot;:16,&quot;maxPrice&quot;:60000,&quot;category&quot;:&quot;laptop&quot;}
+[Tool Executed] search_product productName=&quot;ASUS Vivobook&quot;
+[Agent Tool Call] search_product {&quot;productName&quot;:&quot;ASUS Vivobook&quot;}
+[Agent Tool Call] tavily_search {&quot;query&quot;:&quot;ASUS Vivobook price in India online online stores&quot;}
+</pre></section>
+</body>
+</html>

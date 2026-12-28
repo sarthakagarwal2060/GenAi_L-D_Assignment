@@ -1,0 +1,162 @@
+{
+  "title": "Week 2 · 01 — Personalized AI Study Plan Generator",
+  "results": [
+    {
+      "name": "Create synthetic React goal (+4 days)",
+      "method": "POST",
+      "path": "/api/goals",
+      "body": {
+        "subject": "React (Evidence Test)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2027-01-01T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner"
+      },
+      "status": 201,
+      "durationMs": 48,
+      "response": {
+        "subject": "React (Evidence Test)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2027-01-01T00:00:00.000Z",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner",
+        "status": "active",
+        "_id": "6b3270b2f8205443f3ae1fd7",
+        "createdAt": "2026-12-28T14:22:42.351Z",
+        "updatedAt": "2026-12-28T14:22:42.351Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Preview AI plan (no DB write)",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "body": {
+        "goalId": "6b3270b2f8205443f3ae1fd7"
+      },
+      "status": 200,
+      "durationMs": 11337,
+      "response": {
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "days": 5,
+        "availableHours": 7.5,
+        "goalVersion": "2026-12-28T14:22:42.351Z",
+        "previewId": "f0a56116-bd4d-4df5-8671-26cc7836b8a3",
+        "generatedPlan": "Day 1: React Hooks Fundamentals (useState and useEffect)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand the core concept of React Hooks and rules of hooks.\n- Master state management using the `useState` hook.\n- Handle side effects and component lifecycles using the `useEffect` hook.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (Rules of hooks, useState syntax, and re-rendering basics).\n- 0.5h - 1.0h: Theory & Concepts (useEffect dependency arrays, fetching data, cleanup functions).\n- 1.0h - 1.4h: Practical Exercise (Build a counter and a simple data-fetching component).\n- 1.4h - 1.5h: Revision & Self-Assessment (Quick mental review of dependency array pitfalls).\n\nPractical Exercise:\n- Create a React component that fetches a random user from an API on mount using `useEffect` and displays loading, error, and data states managed via `useState`.\n\n\nDay 2: Advanced React Hooks (useContext, useRef, and Custom Hooks)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Learn how to avoid prop drilling using the `useContext` hook.\n- Access and manipulate DOM elements directly using `useRef`.\n- Encapsulate reusable logic into custom hooks.\n\nTime Allocation:\n- 0.0h - 0.4h: Theory & Concepts (Context API setup, Provider, and useContext).\n- 0.4h - 0.8h: Theory & Concepts (useRef mutable values and DOM references, Introduction to Custom Hooks).\n- 0.8h - 1.3h: Practical Exercise (Implement a theme switcher with useContext and a custom `useLocalStorage` hook).\n- 1.3h - 1.5h: Revision & Self-Assessment (Compare props vs. context vs. refs usage).\n\nPractical Exercise:\n- Build a custom hook called `useWindowWidth` that tracks screen size, and consume a Theme Context to toggle dark/light mode across two components.\n\n\nDay 3: React Router Essentials\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand single-page application (SPA) routing concepts.\n- Set up React Router (`BrowserRouter`, `Routes`, `Route`, `Link`).\n- Handle URL parameters and navigation programmatically.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (SPA routing architecture, setup, and declarative navigation).\n- 0.5h - 1.0h: Theory & Concepts (Dynamic routes using `useParams`, query parameters, and `useNavigate`).\n- 1.0h - 1.4h: Practical Exercise (Create a multi-page app with Home, About, and Product Detail pages).\n- 1.4h - 1.5h: Revision & Self-Assessment (Review routing best practices and nested routes structure).\n\nPractical Exercise:\n- Set up React Router for a mock e-commerce app where clicking a product card navigates to `/products/:id` and displays the correct dynamic ID on the product page.\n\n\nDay 4: Redux Toolkit (State Management Foundations)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand global state management versus local component state.\n- Learn Redux Toolkit (RTK) concepts: Store, Slices, and Actions.\n- Connect React components to the Redux store using `useSelector` and `useDispatch`.\n\nTime Allocation:\n- 0.0h - 0.6h: Theory & Concepts (Redux architecture, configuring the store, and creating slices with `createSlice`).\n- 0.6h - 1.0h: Theory & Concepts (Using `useSelector` to read state and `useDispatch` to trigger actions).\n- 1.0h - 1.4h: Practical Exercise (Build a simple shopping cart counter or todo app slice using Redux Toolkit).\n- 1.4h - 1.5h: Revision & Self-Assessment (Trace data flow from dispatch to store to component update).\n\nPractical Exercise:\n- Create a Redux Toolkit slice for a Todo list with actions to add and delete todos, and connect it to a React component UI.\n\n\nDay 5: Integration, Comprehensive Review, and Evidence Test Prep\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Integrate Hooks, Routing, and Redux into a cohesive mental model.\n- Identify weak areas through self-assessment.\n- Practice rapid debugging and problem-solving for the evidence test.\n\nTime Allocation:\n- 0.0h - 0.5h: Comprehensive Review (Reviewing code snippets covering hooks lifecycle, router parameters, and RTK dispatch).\n- 0.5h - 1.1h: Practical Exercise (Mini Capstone: Build a protected/routed view that uses Redux for global state and hooks for local form handling).\n- 1.1h - 1.5h: Revision & Self-Assessment (Final mock quiz, reviewing common beginner syntax errors, and test readiness check).\n\nPractical Exercise:\n- Write a small React component combining all learned topics: a Redux-backed authentication state, a React Router protected route guard, and a custom hook for input validation."
+      }
+    },
+    {
+      "name": "Confirm & save plan (no 2nd LLM call)",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "body": {
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "goalVersion": "2026-12-28T14:22:42.351Z",
+        "previewId": "f0a56116-bd4d-4df5-8671-26cc7836b8a3",
+        "generatedPlan": "Day 1: React Hooks Fundamentals (useState and useEffect)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand the core concept of React Hooks and rules of hooks.\n- Master state management using the `useState` hook.\n- Handle side effects and component lifecycles using the `useEffect` hook.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (Rules of hooks, useState syntax, and re-rendering basics).\n- 0.5h - 1.0h: Theory & Concepts (useEffect dependency arrays, fetching data, cleanup functions).\n- 1.0h - 1.4h: Practical Exercise (Build a counter and a simple data-fetching component).\n- 1.4h - 1.5h: Revision & Self-Assessment (Quick mental review of dependency array pitfalls).\n\nPractical Exercise:\n- Create a React component that fetches a random user from an API on mount using `useEffect` and displays loading, error, and data states managed via `useState`.\n\n\nDay 2: Advanced React Hooks (useContext, useRef, and Custom Hooks)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Learn how to avoid prop drilling using the `useContext` hook.\n- Access and manipulate DOM elements directly using `useRef`.\n- Encapsulate reusable logic into custom hooks.\n\nTime Allocation:\n- 0.0h - 0.4h: Theory & Concepts (Context API setup, Provider, and useContext).\n- 0.4h - 0.8h: Theory & Concepts (useRef mutable values and DOM references, Introduction to Custom Hooks).\n- 0.8h - 1.3h: Practical Exercise (Implement a theme switcher with useContext and a custom `useLocalStorage` hook).\n- 1.3h - 1.5h: Revision & Self-Assessment (Compare props vs. context vs. refs usage).\n\nPractical Exercise:\n- Build a custom hook called `useWindowWidth` that tracks screen size, and consume a Theme Context to toggle dark/light mode across two components.\n\n\nDay 3: React Router Essentials\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand single-page application (SPA) routing concepts.\n- Set up React Router (`BrowserRouter`, `Routes`, `Route`, `Link`).\n- Handle URL parameters and navigation programmatically.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (SPA routing architecture, setup, and declarative navigation).\n- 0.5h - 1.0h: Theory & Concepts (Dynamic routes using `useParams`, query parameters, and `useNavigate`).\n- 1.0h - 1.4h: Practical Exercise (Create a multi-page app with Home, About, and Product Detail pages).\n- 1.4h - 1.5h: Revision & Self-Assessment (Review routing best practices and nested routes structure).\n\nPractical Exercise:\n- Set up React Router for a mock e-commerce app where clicking a product card navigates to `/products/:id` and displays the correct dynamic ID on the product page.\n\n\nDay 4: Redux Toolkit (State Management Foundations)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand global state management versus local component state.\n- Learn Redux Toolkit (RTK) concepts: Store, Slices, and Actions.\n- Connect React components to the Redux store using `useSelector` and `useDispatch`.\n\nTime Allocation:\n- 0.0h - 0.6h: Theory & Concepts (Redux architecture, configuring the store, and creating slices with `createSlice`).\n- 0.6h - 1.0h: Theory & Concepts (Using `useSelector` to read state and `useDispatch` to trigger actions).\n- 1.0h - 1.4h: Practical Exercise (Build a simple shopping cart counter or todo app slice using Redux Toolkit).\n- 1.4h - 1.5h: Revision & Self-Assessment (Trace data flow from dispatch to store to component update).\n\nPractical Exercise:\n- Create a Redux Toolkit slice for a Todo list with actions to add and delete todos, and connect it to a React component UI.\n\n\nDay 5: Integration, Comprehensive Review, and Evidence Test Prep\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Integrate Hooks, Routing, and Redux into a cohesive mental model.\n- Identify weak areas through self-assessment.\n- Practice rapid debugging and problem-solving for the evidence test.\n\nTime Allocation:\n- 0.0h - 0.5h: Comprehensive Review (Reviewing code snippets covering hooks lifecycle, router parameters, and RTK dispatch).\n- 0.5h - 1.1h: Practical Exercise (Mini Capstone: Build a protected/routed view that uses Redux for global state and hooks for local form handling).\n- 1.1h - 1.5h: Revision & Self-Assessment (Final mock quiz, reviewing common beginner syntax errors, and test readiness check).\n\nPractical Exercise:\n- Write a small React component combining all learned topics: a Redux-backed authentication state, a React Router protected route guard, and a custom hook for input validation."
+      },
+      "status": 201,
+      "durationMs": 91,
+      "response": {
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "title": "AI Study Plan: React (Evidence Test)",
+        "generatedPlan": "Day 1: React Hooks Fundamentals (useState and useEffect)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand the core concept of React Hooks and rules of hooks.\n- Master state management using the `useState` hook.\n- Handle side effects and component lifecycles using the `useEffect` hook.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (Rules of hooks, useState syntax, and re-rendering basics).\n- 0.5h - 1.0h: Theory & Concepts (useEffect dependency arrays, fetching data, cleanup functions).\n- 1.0h - 1.4h: Practical Exercise (Build a counter and a simple data-fetching component).\n- 1.4h - 1.5h: Revision & Self-Assessment (Quick mental review of dependency array pitfalls).\n\nPractical Exercise:\n- Create a React component that fetches a random user from an API on mount using `useEffect` and displays loading, error, and data states managed via `useState`.\n\n\nDay 2: Advanced React Hooks (useContext, useRef, and Custom Hooks)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Learn how to avoid prop drilling using the `useContext` hook.\n- Access and manipulate DOM elements directly using `useRef`.\n- Encapsulate reusable logic into custom hooks.\n\nTime Allocation:\n- 0.0h - 0.4h: Theory & Concepts (Context API setup, Provider, and useContext).\n- 0.4h - 0.8h: Theory & Concepts (useRef mutable values and DOM references, Introduction to Custom Hooks).\n- 0.8h - 1.3h: Practical Exercise (Implement a theme switcher with useContext and a custom `useLocalStorage` hook).\n- 1.3h - 1.5h: Revision & Self-Assessment (Compare props vs. context vs. refs usage).\n\nPractical Exercise:\n- Build a custom hook called `useWindowWidth` that tracks screen size, and consume a Theme Context to toggle dark/light mode across two components.\n\n\nDay 3: React Router Essentials\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand single-page application (SPA) routing concepts.\n- Set up React Router (`BrowserRouter`, `Routes`, `Route`, `Link`).\n- Handle URL parameters and navigation programmatically.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (SPA routing architecture, setup, and declarative navigation).\n- 0.5h - 1.0h: Theory & Concepts (Dynamic routes using `useParams`, query parameters, and `useNavigate`).\n- 1.0h - 1.4h: Practical Exercise (Create a multi-page app with Home, About, and Product Detail pages).\n- 1.4h - 1.5h: Revision & Self-Assessment (Review routing best practices and nested routes structure).\n\nPractical Exercise:\n- Set up React Router for a mock e-commerce app where clicking a product card navigates to `/products/:id` and displays the correct dynamic ID on the product page.\n\n\nDay 4: Redux Toolkit (State Management Foundations)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand global state management versus local component state.\n- Learn Redux Toolkit (RTK) concepts: Store, Slices, and Actions.\n- Connect React components to the Redux store using `useSelector` and `useDispatch`.\n\nTime Allocation:\n- 0.0h - 0.6h: Theory & Concepts (Redux architecture, configuring the store, and creating slices with `createSlice`).\n- 0.6h - 1.0h: Theory & Concepts (Using `useSelector` to read state and `useDispatch` to trigger actions).\n- 1.0h - 1.4h: Practical Exercise (Build a simple shopping cart counter or todo app slice using Redux Toolkit).\n- 1.4h - 1.5h: Revision & Self-Assessment (Trace data flow from dispatch to store to component update).\n\nPractical Exercise:\n- Create a Redux Toolkit slice for a Todo list with actions to add and delete todos, and connect it to a React component UI.\n\n\nDay 5: Integration, Comprehensive Review, and Evidence Test Prep\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Integrate Hooks, Routing, and Redux into a cohesive mental model.\n- Identify weak areas through self-assessment.\n- Practice rapid debugging and problem-solving for the evidence test.\n\nTime Allocation:\n- 0.0h - 0.5h: Comprehensive Review (Reviewing code snippets covering hooks lifecycle, router parameters, and RTK dispatch).\n- 0.5h - 1.1h: Practical Exercise (Mini Capstone: Build a protected/routed view that uses Redux for global state and hooks for local form handling).\n- 1.1h - 1.5h: Revision & Self-Assessment (Final mock quiz, reviewing common beginner syntax errors, and test readiness check).\n\nPractical Exercise:\n- Write a small React component combining all learned topics: a Redux-backed authentication state, a React Router protected route guard, and a custom hook for input validation.",
+        "source": "ai",
+        "previewId": "f0a56116-bd4d-4df5-8671-26cc7836b8a3",
+        "tasks": [],
+        "_id": "6b3270bdf8205443f3ae1fdc",
+        "createdAt": "2026-12-28T14:22:53.772Z",
+        "updatedAt": "2026-12-28T14:22:53.772Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Duplicate confirm (idempotent 200)",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "body": {
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "goalVersion": "2026-12-28T14:22:42.351Z",
+        "previewId": "f0a56116-bd4d-4df5-8671-26cc7836b8a3",
+        "generatedPlan": "Day 1: React Hooks Fundamentals (useState and useEffect)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand the core concept of React Hooks and rules of hooks.\n- Master state management using the `useState` hook.\n- Handle side effects and component lifecycles using the `useEffect` hook.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (Rules of hooks, useState syntax, and re-rendering basics).\n- 0.5h - 1.0h: Theory & Concepts (useEffect dependency arrays, fetching data, cleanup functions).\n- 1.0h - 1.4h: Practical Exercise (Build a counter and a simple data-fetching component).\n- 1.4h - 1.5h: Revision & Self-Assessment (Quick mental review of dependency array pitfalls).\n\nPractical Exercise:\n- Create a React component that fetches a random user from an API on mount using `useEffect` and displays loading, error, and data states managed via `useState`.\n\n\nDay 2: Advanced React Hooks (useContext, useRef, and Custom Hooks)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Learn how to avoid prop drilling using the `useContext` hook.\n- Access and manipulate DOM elements directly using `useRef`.\n- Encapsulate reusable logic into custom hooks.\n\nTime Allocation:\n- 0.0h - 0.4h: Theory & Concepts (Context API setup, Provider, and useContext).\n- 0.4h - 0.8h: Theory & Concepts (useRef mutable values and DOM references, Introduction to Custom Hooks).\n- 0.8h - 1.3h: Practical Exercise (Implement a theme switcher with useContext and a custom `useLocalStorage` hook).\n- 1.3h - 1.5h: Revision & Self-Assessment (Compare props vs. context vs. refs usage).\n\nPractical Exercise:\n- Build a custom hook called `useWindowWidth` that tracks screen size, and consume a Theme Context to toggle dark/light mode across two components.\n\n\nDay 3: React Router Essentials\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand single-page application (SPA) routing concepts.\n- Set up React Router (`BrowserRouter`, `Routes`, `Route`, `Link`).\n- Handle URL parameters and navigation programmatically.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (SPA routing architecture, setup, and declarative navigation).\n- 0.5h - 1.0h: Theory & Concepts (Dynamic routes using `useParams`, query parameters, and `useNavigate`).\n- 1.0h - 1.4h: Practical Exercise (Create a multi-page app with Home, About, and Product Detail pages).\n- 1.4h - 1.5h: Revision & Self-Assessment (Review routing best practices and nested routes structure).\n\nPractical Exercise:\n- Set up React Router for a mock e-commerce app where clicking a product card navigates to `/products/:id` and displays the correct dynamic ID on the product page.\n\n\nDay 4: Redux Toolkit (State Management Foundations)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand global state management versus local component state.\n- Learn Redux Toolkit (RTK) concepts: Store, Slices, and Actions.\n- Connect React components to the Redux store using `useSelector` and `useDispatch`.\n\nTime Allocation:\n- 0.0h - 0.6h: Theory & Concepts (Redux architecture, configuring the store, and creating slices with `createSlice`).\n- 0.6h - 1.0h: Theory & Concepts (Using `useSelector` to read state and `useDispatch` to trigger actions).\n- 1.0h - 1.4h: Practical Exercise (Build a simple shopping cart counter or todo app slice using Redux Toolkit).\n- 1.4h - 1.5h: Revision & Self-Assessment (Trace data flow from dispatch to store to component update).\n\nPractical Exercise:\n- Create a Redux Toolkit slice for a Todo list with actions to add and delete todos, and connect it to a React component UI.\n\n\nDay 5: Integration, Comprehensive Review, and Evidence Test Prep\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Integrate Hooks, Routing, and Redux into a cohesive mental model.\n- Identify weak areas through self-assessment.\n- Practice rapid debugging and problem-solving for the evidence test.\n\nTime Allocation:\n- 0.0h - 0.5h: Comprehensive Review (Reviewing code snippets covering hooks lifecycle, router parameters, and RTK dispatch).\n- 0.5h - 1.1h: Practical Exercise (Mini Capstone: Build a protected/routed view that uses Redux for global state and hooks for local form handling).\n- 1.1h - 1.5h: Revision & Self-Assessment (Final mock quiz, reviewing common beginner syntax errors, and test readiness check).\n\nPractical Exercise:\n- Write a small React component combining all learned topics: a Redux-backed authentication state, a React Router protected route guard, and a custom hook for input validation."
+      },
+      "status": 200,
+      "durationMs": 28,
+      "response": {
+        "_id": "6b3270bdf8205443f3ae1fdc",
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "title": "AI Study Plan: React (Evidence Test)",
+        "generatedPlan": "Day 1: React Hooks Fundamentals (useState and useEffect)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand the core concept of React Hooks and rules of hooks.\n- Master state management using the `useState` hook.\n- Handle side effects and component lifecycles using the `useEffect` hook.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (Rules of hooks, useState syntax, and re-rendering basics).\n- 0.5h - 1.0h: Theory & Concepts (useEffect dependency arrays, fetching data, cleanup functions).\n- 1.0h - 1.4h: Practical Exercise (Build a counter and a simple data-fetching component).\n- 1.4h - 1.5h: Revision & Self-Assessment (Quick mental review of dependency array pitfalls).\n\nPractical Exercise:\n- Create a React component that fetches a random user from an API on mount using `useEffect` and displays loading, error, and data states managed via `useState`.\n\n\nDay 2: Advanced React Hooks (useContext, useRef, and Custom Hooks)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Learn how to avoid prop drilling using the `useContext` hook.\n- Access and manipulate DOM elements directly using `useRef`.\n- Encapsulate reusable logic into custom hooks.\n\nTime Allocation:\n- 0.0h - 0.4h: Theory & Concepts (Context API setup, Provider, and useContext).\n- 0.4h - 0.8h: Theory & Concepts (useRef mutable values and DOM references, Introduction to Custom Hooks).\n- 0.8h - 1.3h: Practical Exercise (Implement a theme switcher with useContext and a custom `useLocalStorage` hook).\n- 1.3h - 1.5h: Revision & Self-Assessment (Compare props vs. context vs. refs usage).\n\nPractical Exercise:\n- Build a custom hook called `useWindowWidth` that tracks screen size, and consume a Theme Context to toggle dark/light mode across two components.\n\n\nDay 3: React Router Essentials\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand single-page application (SPA) routing concepts.\n- Set up React Router (`BrowserRouter`, `Routes`, `Route`, `Link`).\n- Handle URL parameters and navigation programmatically.\n\nTime Allocation:\n- 0.0h - 0.5h: Theory & Concepts (SPA routing architecture, setup, and declarative navigation).\n- 0.5h - 1.0h: Theory & Concepts (Dynamic routes using `useParams`, query parameters, and `useNavigate`).\n- 1.0h - 1.4h: Practical Exercise (Create a multi-page app with Home, About, and Product Detail pages).\n- 1.4h - 1.5h: Revision & Self-Assessment (Review routing best practices and nested routes structure).\n\nPractical Exercise:\n- Set up React Router for a mock e-commerce app where clicking a product card navigates to `/products/:id` and displays the correct dynamic ID on the product page.\n\n\nDay 4: Redux Toolkit (State Management Foundations)\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Understand global state management versus local component state.\n- Learn Redux Toolkit (RTK) concepts: Store, Slices, and Actions.\n- Connect React components to the Redux store using `useSelector` and `useDispatch`.\n\nTime Allocation:\n- 0.0h - 0.6h: Theory & Concepts (Redux architecture, configuring the store, and creating slices with `createSlice`).\n- 0.6h - 1.0h: Theory & Concepts (Using `useSelector` to read state and `useDispatch` to trigger actions).\n- 1.0h - 1.4h: Practical Exercise (Build a simple shopping cart counter or todo app slice using Redux Toolkit).\n- 1.4h - 1.5h: Revision & Self-Assessment (Trace data flow from dispatch to store to component update).\n\nPractical Exercise:\n- Create a Redux Toolkit slice for a Todo list with actions to add and delete todos, and connect it to a React component UI.\n\n\nDay 5: Integration, Comprehensive Review, and Evidence Test Prep\nTotal Time: 1.5 Hours\n\nLearning Objectives:\n- Integrate Hooks, Routing, and Redux into a cohesive mental model.\n- Identify weak areas through self-assessment.\n- Practice rapid debugging and problem-solving for the evidence test.\n\nTime Allocation:\n- 0.0h - 0.5h: Comprehensive Review (Reviewing code snippets covering hooks lifecycle, router parameters, and RTK dispatch).\n- 0.5h - 1.1h: Practical Exercise (Mini Capstone: Build a protected/routed view that uses Redux for global state and hooks for local form handling).\n- 1.1h - 1.5h: Revision & Self-Assessment (Final mock quiz, reviewing common beginner syntax errors, and test readiness check).\n\nPractical Exercise:\n- Write a small React component combining all learned topics: a Redux-backed authentication state, a React Router protected route guard, and a custom hook for input validation.",
+        "source": "ai",
+        "previewId": "f0a56116-bd4d-4df5-8671-26cc7836b8a3",
+        "tasks": [],
+        "createdAt": "2026-12-28T14:22:53.772Z",
+        "updatedAt": "2026-12-28T14:22:53.772Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Update goal hoursPerDay",
+      "method": "PATCH",
+      "path": "/api/goals/6b3270b2f8205443f3ae1fd7",
+      "body": {
+        "hoursPerDay": 2
+      },
+      "status": 200,
+      "durationMs": 29,
+      "response": {
+        "_id": "6b3270b2f8205443f3ae1fd7",
+        "subject": "React (Evidence Test)",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2027-01-01T00:00:00.000Z",
+        "hoursPerDay": 2,
+        "proficiency": "Beginner",
+        "status": "active",
+        "createdAt": "2026-12-28T14:22:42.351Z",
+        "updatedAt": "2026-12-28T14:22:53.839Z",
+        "__v": 0
+      }
+    },
+    {
+      "name": "Confirm stale preview (negative 409)",
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "body": {
+        "goalId": "6b3270b2f8205443f3ae1fd7",
+        "goalVersion": "2026-12-28T14:22:42.351Z",
+        "generatedPlan": "Stale draft"
+      },
+      "status": 409,
+      "durationMs": 25,
+      "response": {
+        "error": "Study goal was modified after preview. Please generate a fresh preview."
+      }
+    },
+    {
+      "name": "Invalid goalId (negative 400)",
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "body": {
+        "goalId": "invalid-id"
+      },
+      "status": 400,
+      "durationMs": 2,
+      "response": {
+        "error": "A valid goalId is required"
+      }
+    }
+  ],
+  "logs": "MongoDB connected: test\nStudyPilot API listening on http://localhost:8006\n"
+}

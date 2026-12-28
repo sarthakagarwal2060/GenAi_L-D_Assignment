@@ -1,0 +1,97 @@
+{
+  "title": "Week 1 · 04 — AI University Helpdesk Agent",
+  "results": [
+    {
+      "name": "Library at 9 PM",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "Can I enter the library at 9 PM?"
+      },
+      "status": 200,
+      "durationMs": 2647,
+      "response": {
+        "response": "Yes, you can enter the library at 9 PM. The library is open from 8 AM to 10 PM."
+      }
+    },
+    {
+      "name": "Fee payment deadline",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "When must I pay semester fees?"
+      },
+      "status": 200,
+      "durationMs": 2395,
+      "response": {
+        "response": "The semester fee payment deadline is December 5."
+      }
+    },
+    {
+      "name": "70% attendance check",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "Is 70% attendance enough?"
+      },
+      "status": 200,
+      "durationMs": 7888,
+      "response": {
+        "response": "No, 70% attendance is not enough. The university requires students to maintain a minimum attendance of 75%. \n\nBecause your attendance is below the threshold, please contact academic administration regarding your status."
+      }
+    },
+    {
+      "name": "Multiple topics (exams and fees)",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "When do exams start and when are fees due?"
+      },
+      "status": 200,
+      "durationMs": 6295,
+      "response": {
+        "response": "End-term examinations begin on December 15, and the semester fee payment deadline is December 5."
+      }
+    },
+    {
+      "name": "Missing policy (hostel Wi-Fi)",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "What is the hostel Wi-Fi password?"
+      },
+      "status": 200,
+      "durationMs": 10383,
+      "response": {
+        "response": "This information is unavailable in the helpdesk records."
+      }
+    },
+    {
+      "name": "Scholarship guarantee check",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?"
+      },
+      "status": 200,
+      "durationMs": 2194,
+      "response": {
+        "response": "You are eligible to apply for a merit scholarship with a 9.2 CGPA; however, eligibility to apply does not guarantee a scholarship."
+      }
+    },
+    {
+      "name": "Empty prompt (negative 400)",
+      "method": "POST",
+      "path": "/helpdesk/chat",
+      "body": {
+        "prompt": ""
+      },
+      "status": 400,
+      "durationMs": 1,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      }
+    }
+  ],
+  "logs": "University Helpdesk Agent running on http://localhost:3004\n[Tool Executed] get_university_information topic=\"library\"\n[Tool Executed] get_university_information topic=\"fees\"\n[Tool Executed] get_university_information topic=\"attendance\"\n[Tool Executed] get_university_information topic=\"examination\"\n[Tool Executed] get_university_information topic=\"fees\"\n[Tool Executed] get_university_information topic=\"hostel\"\n[Tool Executed] get_university_information topic=\"scholarship\"\n"
+}

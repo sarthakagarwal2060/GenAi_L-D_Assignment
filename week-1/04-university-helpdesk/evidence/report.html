@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 1 · 04 — AI University Helpdesk Agent</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #3b82f6; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 280px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 1 · 04 — AI University Helpdesk Agent</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:22:26.984Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Library at 9 PM</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 2647ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Can I enter the library at 9 PM?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;Yes, you can enter the library at 9 PM. The library is open from 8 AM to 10 PM.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Fee payment deadline</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 2395ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;When must I pay semester fees?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;The semester fee payment deadline is December 5.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">70% attendance check</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 7888ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Is 70% attendance enough?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;No, 70% attendance is not enough. The university requires students to maintain a minimum attendance of 75%. \n\nBecause your attendance is below the threshold, please contact academic administration regarding your status.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Multiple topics (exams and fees)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 6295ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;When do exams start and when are fees due?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;End-term examinations begin on December 15, and the semester fee payment deadline is December 5.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Missing policy (hostel Wi-Fi)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 10383ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;What is the hostel Wi-Fi password?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;This information is unavailable in the helpdesk records.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Scholarship guarantee check</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 2194ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Am I guaranteed a scholarship with 9.2 CGPA?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;You are eligible to apply for a merit scholarship with a 9.2 CGPA; however, eligibility to apply does not guarantee a scholarship.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/helpdesk/chat</span>
+            <span class="title">Empty prompt (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 1ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;prompt must be a non-empty string&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER & TOOL EXECUTION LOGS</div><pre>University Helpdesk Agent running on http://localhost:3004
+[Tool Executed] get_university_information topic=&quot;library&quot;
+[Tool Executed] get_university_information topic=&quot;fees&quot;
+[Tool Executed] get_university_information topic=&quot;attendance&quot;
+[Tool Executed] get_university_information topic=&quot;examination&quot;
+[Tool Executed] get_university_information topic=&quot;fees&quot;
+[Tool Executed] get_university_information topic=&quot;hostel&quot;
+[Tool Executed] get_university_information topic=&quot;scholarship&quot;
+</pre></section>
+</body>
+</html>

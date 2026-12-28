@@ -1,0 +1,84 @@
+{
+  "title": "Week 1 · 06 — AI Shopping Advisor & Market Comparison",
+  "results": [
+    {
+      "name": "Internal price (MacBook Air)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": "What is the price of MacBook Air in your store?"
+      },
+      "status": 200,
+      "durationMs": 23602,
+      "response": {
+        "response": "The price of the MacBook Air in our store is **₹90,000**. We currently have 3 units in stock (16GB RAM model)."
+      }
+    },
+    {
+      "name": "Stock check (Dell Inspiron)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": "Is Dell Inspiron available right now?"
+      },
+      "status": 200,
+      "durationMs": 7935,
+      "response": {
+        "response": "The Dell Inspiron is currently in our store catalogue, but it is **out of stock** (stock count: 0) and cannot be purchased right now."
+      }
+    },
+    {
+      "name": "Recommend 16GB laptop <= 60,000",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": "Recommend an available laptop within 60000 with at least 16GB RAM."
+      },
+      "status": 200,
+      "durationMs": 7811,
+      "response": {
+        "response": "Based on your requirements of a laptop under ₹60,000 with at least 16GB of RAM, here is the available option in our store:\n\n* **ASUS Vivobook**\n  * **Price:** ₹55,000\n  * **RAM:** 16GB\n  * **Stock Status:** In Stock (5 units available)\n  * **Category:** Laptop\n\n*(Note: The Dell Inspiron also matches the specifications with 16GB RAM at ₹60,000, but it is currently **out of stock** and cannot be purchased immediately.)* \n\nWould you like to proceed with the ASUS Vivobook or check for any accessories to go with it?"
+      }
+    },
+    {
+      "name": "Online comparison (ASUS Vivobook + Tavily)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": "Compare ASUS Vivobook in your store with current online prices in India."
+      },
+      "status": 200,
+      "durationMs": 5111,
+      "response": {
+        "response": "Here is a comparison between the ASUS Vivobook available in our store and current online listings in India:\n\n### **Store Price (Internal Catalogue)**\n* **Product:** ASUS Vivobook\n* **Category:** Laptop\n* **RAM:** 16GB\n* **Price:** ₹55,000\n* **Stock Status:** In stock (5 units available)\n\n---\n\n### **External Online Listings (India)**\nOnline retail pricing for various ASUS Vivobook models and configurations across platforms like Flipkart, Amazon, and the ASUS e-shop generally ranges depending on the specific series (e.g., standard Vivobook, Vivobook S, Vivobook Flip, and OLED variants):\n* **Vivobook 15 Touch / Standard Models:** Often found starting around ₹49,990 to ₹67,990 depending on specifications [Source: [Times Now](https://www.timesnownews.com/technology-science/asus-india-launches-zenbook-14-flip-oled-vivobook-s-14-flip-and-vivobook-15-specs-price-and-availability-article-93317022)].\n* **Vivobook S Series & OLED Variants:** Typically range higher from roughly ₹69,990 up to ₹131,990 depending on the generation and display type [Sources: [FoneArena](https://www.fonearena.com/blog/456587/asus-vivobook-s-16-s-16-oled-vivobook-s-14-price-india-features.html), [Passionate in Marketing](https://www.passionateinmarketing.com?p=728978)].\n\n*Note: Because internal product catalogue names (such as \"ASUS Vivobook\") are broad and lack exact SKU, processor (CPU), or storage (SSD) identifiers, external online prices may not represent an exact like-for-like configuration comparison.*"
+      }
+    },
+    {
+      "name": "General question (no tool needed)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": "What is an operating system?"
+      },
+      "status": 200,
+      "durationMs": 2542,
+      "response": {
+        "response": "An operating system (OS) is the foundational software that manages a computer's hardware and software resources. It acts as an intermediary between users/applications and the physical computer hardware. \n\nKey functions of an operating system include:\n* **Hardware Management:** Controlling and coordinating hardware components such as the CPU, memory, storage devices, and input/output peripherals (like keyboards, mice, and displays).\n* **Process Management:** Allocating CPU time to various running applications and ensuring they operate smoothly without interfering with one another.\n* **Memory Management:** Tracking primary memory (RAM) usage, allocating and deallocating memory space as applications open and close.\n* **File System Organization:** Managing how data is stored, retrieved, and organized on storage drives (such as SSDs and HDDs).\n* **User Interface:** Providing either a Graphical User Interface (GUI) with windows, icons, and menus, or a Command-Line Interface (CLI) for users to interact with the system.\n\nCommon examples of operating systems include Microsoft Windows, macOS, Linux, Android, and iOS."
+      }
+    },
+    {
+      "name": "Empty prompt (negative 400)",
+      "method": "POST",
+      "path": "/shopping/chat",
+      "body": {
+        "prompt": ""
+      },
+      "status": 400,
+      "durationMs": 2,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      }
+    }
+  ],
+  "logs": "Shopping Advisor running on http://localhost:3006\n[Tool Executed] search_product productName=\"MacBook Air\"\n[Agent Tool Call] search_product {\"productName\":\"MacBook Air\"}\n[Tool Executed] check_stock productName=\"Dell Inspiron\"\n[Agent Tool Call] check_stock {\"productName\":\"Dell Inspiron\"}\n[Tool Executed] filter_products category=\"laptop\" maxPrice=60000 minRamGB=16\n[Agent Tool Call] filter_products {\"minRamGB\":16,\"maxPrice\":60000,\"category\":\"laptop\"}\n[Tool Executed] search_product productName=\"ASUS Vivobook\"\n[Agent Tool Call] search_product {\"productName\":\"ASUS Vivobook\"}\n[Agent Tool Call] tavily_search {\"query\":\"ASUS Vivobook price in India online online stores\"}\n"
+}

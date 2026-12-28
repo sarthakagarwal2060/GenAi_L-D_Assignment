@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 3 · 02 — Multi-Conversation AI Chat (UUID + Map)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #6366f1; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #a5b4fc; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 260px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 3 · 02 — Multi-Conversation AI Chat (UUID + Map)</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:23:35.125Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/tutor/chat</span>
+            <span class="title">UUID Chat A turn 1</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 1367ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;1a59e365-cd06-4114-ba92-2c6fdc8682e0&quot;,
+  &quot;prompt&quot;: &quot;I am studying React Hooks in this chat.&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;1a59e365-cd06-4114-ba92-2c6fdc8682e0&quot;,
+  &quot;response&quot;: &quot;Got it! We are focusing on React Hooks. \n\nHow can I help you with them today? Whether you want to review the basics (like `useState` and `useEffect`), dive into advanced hooks (`useMemo`, `useCallback`, `useReducer`), or build a custom hook, just let me know!&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/tutor/chat</span>
+            <span class="title">UUID Chat B turn 1 (isolated)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 6258ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;b96e8c0d-5d59-498a-ba65-14ed711aed2f&quot;,
+  &quot;prompt&quot;: &quot;What topic am I studying in my other chat?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;b96e8c0d-5d59-498a-ba65-14ed711aed2f&quot;,
+  &quot;response&quot;: &quot;I don't have access to your other chats or any information outside of this specific conversation. What would you like to study or code today?&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/tutor/chat</span>
+            <span class="title">UUID Chat A follow-up</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 967ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;1a59e365-cd06-4114-ba92-2c6fdc8682e0&quot;,
+  &quot;prompt&quot;: &quot;Which React topic did I mention?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;conversationId&quot;: &quot;1a59e365-cd06-4114-ba92-2c6fdc8682e0&quot;,
+  &quot;response&quot;: &quot;You mentioned React Hooks.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">DELETE</span>
+            <span class="path">/api/tutor/conversations/1a59e365-cd06-4114-ba92-2c6fdc8682e0</span>
+            <span class="title">Clear UUID Chat A</span>
+          </div>
+          <span class="badge ok">HTTP 204 · 1ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>(no body)</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/api/tutor/chat</span>
+            <span class="title">Empty prompt (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 2ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;conversationId&quot;: &quot;1a59e365-cd06-4114-ba92-2c6fdc8682e0&quot;,
+  &quot;prompt&quot;: &quot;&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;prompt must be a non-empty string&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER / DEMO LOGS</div><pre>Multi-Chat Map Server running on http://localhost:3012
+</pre></section>
+</body>
+</html>

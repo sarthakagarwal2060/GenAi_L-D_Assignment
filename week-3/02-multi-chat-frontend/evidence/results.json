@@ -1,0 +1,73 @@
+{
+  "title": "Week 3 · 02 — Multi-Conversation AI Chat (UUID + Map)",
+  "results": [
+    {
+      "name": "UUID Chat A turn 1",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+        "prompt": "I am studying React Hooks in this chat."
+      },
+      "status": 200,
+      "durationMs": 1367,
+      "response": {
+        "conversationId": "1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+        "response": "Got it! We are focusing on React Hooks. \n\nHow can I help you with them today? Whether you want to review the basics (like `useState` and `useEffect`), dive into advanced hooks (`useMemo`, `useCallback`, `useReducer`), or build a custom hook, just let me know!"
+      }
+    },
+    {
+      "name": "UUID Chat B turn 1 (isolated)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "b96e8c0d-5d59-498a-ba65-14ed711aed2f",
+        "prompt": "What topic am I studying in my other chat?"
+      },
+      "status": 200,
+      "durationMs": 6258,
+      "response": {
+        "conversationId": "b96e8c0d-5d59-498a-ba65-14ed711aed2f",
+        "response": "I don't have access to your other chats or any information outside of this specific conversation. What would you like to study or code today?"
+      }
+    },
+    {
+      "name": "UUID Chat A follow-up",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+        "prompt": "Which React topic did I mention?"
+      },
+      "status": 200,
+      "durationMs": 967,
+      "response": {
+        "conversationId": "1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+        "response": "You mentioned React Hooks."
+      }
+    },
+    {
+      "name": "Clear UUID Chat A",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+      "status": 204,
+      "durationMs": 1,
+      "response": ""
+    },
+    {
+      "name": "Empty prompt (negative 400)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "1a59e365-cd06-4114-ba92-2c6fdc8682e0",
+        "prompt": ""
+      },
+      "status": 400,
+      "durationMs": 2,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      }
+    }
+  ],
+  "logs": "Multi-Chat Map Server running on http://localhost:3012\n"
+}

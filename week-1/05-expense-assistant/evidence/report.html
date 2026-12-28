@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 1 · 05 — AI Smart Expense Assistant</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #0f172a; color: #e2e8f0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; color: #f8fafc; }
+  .meta { color: #94a3b8; margin-bottom: 20px; font-size: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .method { background: #3b82f6; color: #fff; font-weight: 700; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; margin-right: 10px; font-size: 12px; }
+  .title { font-weight: 600; color: #f1f5f9; }
+  .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+  .badge.ok { background: #064e3b; color: #6ee7b7; }
+  .badge.warn { background: #78350f; color: #fcd34d; }
+  .badge.err { background: #7f1d1d; color: #fca5a5; }
+  .grid { display: grid; grid-template-columns: 36% 64%; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 1px; color: #94a3b8; margin-bottom: 4px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #cbd5e1; max-height: 280px; overflow: hidden; }
+  pre.resp { color: #e2e8f0; }
+  .logs pre { color: #a7f3d0; max-height: 400px; }
+</style>
+</head>
+<body>
+  <h1>Week 1 · 05 — AI Smart Expense Assistant</h1>
+  <div class="meta">Live execution evidence · Generated 2026-12-28T14:24:18.018Z · Model: gemini-3.5-flash-lite</div>
+  
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Total spent</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 3041ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;How much have I spent in total?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;You have spent a total of ₹13,500 across 10 recorded expenses this month.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Food category total</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 6059ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;How much did I spend on food?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;You spent INR 2,200 on food across 3 transactions.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Highest category + remaining budget</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 8065ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Where am I spending the most money and how much budget is left?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;You are spending the most money on **shopping**, with a total of **INR 5,500**. \n\nAs for your budget status:\n- **Total Monthly Budget:** INR 20,000\n- **Total Spent:** INR 13,500\n- **Remaining Budget:** INR 6,500&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Proposed INR 8,000 purchase</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 8366ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;Can I spend another INR 8,000 this month?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;No, you cannot spend another INR 8,000 this month. \n\nYour current monthly budget is INR 20,000, and you have already spent INR 13,500, leaving you with a remaining balance of INR 6,500. A new expense of INR 8,000 would exceed your remaining budget by INR 1,500, bringing your projected balance to a deficit of INR 1,500.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Unknown category (rent)</span>
+          </div>
+          <span class="badge ok">HTTP 200 · 1869ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;How much did I spend on rent?&quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;response&quot;: &quot;There are no recorded expenses for rent in your account.&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="method">POST</span>
+            <span class="path">/expenses/chat</span>
+            <span class="title">Empty prompt (negative 400)</span>
+          </div>
+          <span class="badge warn">HTTP 400 · 2ms</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="label">REQUEST</div>
+            <pre>{
+  &quot;prompt&quot;: &quot;   &quot;
+}</pre>
+          </div>
+          <div>
+            <div class="label">RESPONSE</div>
+            <pre class="resp">{
+  &quot;error&quot;: &quot;prompt must be a non-empty string&quot;
+}</pre>
+          </div>
+        </div>
+      </section>
+  <section class="card logs"><div class="label">SERVER & TOOL EXECUTION LOGS</div><pre>Smart Expense Assistant running on http://localhost:3005
+[Tool Executed] get_total_expenses {}
+[Tool Executed] get_category_expenses category=&quot;food&quot;
+[Tool Executed] get_expense_breakdown {}
+[Tool Executed] get_budget_status proposedAmount=none
+[Tool Executed] get_budget_status proposedAmount=8000
+[Tool Executed] get_category_expenses category=&quot;rent&quot;
+</pre></section>
+</body>
+</html>

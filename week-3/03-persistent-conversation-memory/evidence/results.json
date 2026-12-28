@@ -1,0 +1,103 @@
+{
+  "title": "Week 3 · 03 — Persistent AI Conversation History (MongoDB Atlas + Restart)",
+  "results": [
+    {
+      "name": "Turn 1 (creates Conversation + 2 Messages)",
+      "method": "POST",
+      "path": "/api/ai/chat",
+      "body": {
+        "conversationId": "persist-ev-1798467815125",
+        "prompt": "My name is Alex and I am learning Express middleware."
+      },
+      "status": 200,
+      "durationMs": 5810,
+      "response": {
+        "conversationId": "persist-ev-1798467815125",
+        "response": "Nice to meet you, Alex! Express middleware is a fundamental concept to master when building Node.js applications. \n\nHow can I help you with it today? Are you looking for a high-level overview, trying to understand how `next()` works, or working on writing your own custom middleware?"
+      }
+    },
+    {
+      "name": "Turn 2 (retains title, adds 2 Messages)",
+      "method": "POST",
+      "path": "/api/ai/chat",
+      "body": {
+        "conversationId": "persist-ev-1798467815125",
+        "prompt": "Give a one-line example of middleware."
+      },
+      "status": 200,
+      "durationMs": 911,
+      "response": {
+        "conversationId": "persist-ev-1798467815125",
+        "response": "Here is a simple one-line example of logging middleware:\n\n`const logger = (req, res, next) => { console.log(`${req.method} ${req.url}`); next(); };`"
+      }
+    },
+    {
+      "name": "List conversations after restart",
+      "method": "GET",
+      "path": "/api/conversations",
+      "status": 200,
+      "durationMs": 27,
+      "response": [
+        {
+          "id": "persist-ev-1798467815125",
+          "title": "My name is Alex and I am learning Express middleware.",
+          "updatedAt": "2026-12-28T14:23:43.041Z"
+        }
+      ]
+    },
+    {
+      "name": "Fetch messages after restart",
+      "method": "GET",
+      "path": "/api/conversations/persist-ev-1798467815125/messages",
+      "status": 200,
+      "durationMs": 83,
+      "response": {
+        "conversationId": "persist-ev-1798467815125",
+        "messages": [
+          {
+            "role": "user",
+            "content": "My name is Alex and I am learning Express middleware."
+          },
+          {
+            "role": "assistant",
+            "content": "Nice to meet you, Alex! Express middleware is a fundamental concept to master when building Node.js applications. \n\nHow can I help you with it today? Are you looking for a high-level overview, trying to understand how `next()` works, or working on writing your own custom middleware?"
+          },
+          {
+            "role": "user",
+            "content": "Give a one-line example of middleware."
+          },
+          {
+            "role": "assistant",
+            "content": "Here is a simple one-line example of logging middleware:\n\n`const logger = (req, res, next) => { console.log(`${req.method} ${req.url}`); next(); };`"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Turn 3 after restart (recalls Alex & middleware)",
+      "method": "POST",
+      "path": "/api/ai/chat",
+      "body": {
+        "conversationId": "persist-ev-1798467815125",
+        "prompt": "What is my name and what topic am I learning?"
+      },
+      "status": 200,
+      "durationMs": 8166,
+      "response": {
+        "conversationId": "persist-ev-1798467815125",
+        "response": "Your name is Alex, and you are learning Express middleware."
+      }
+    },
+    {
+      "name": "Unknown conversationId (negative 404)",
+      "method": "GET",
+      "path": "/api/conversations/does-not-exist-xyz/messages",
+      "status": 404,
+      "durationMs": 24,
+      "response": {
+        "error": "Conversation not found"
+      }
+    }
+  ],
+  "logs": "[RUN 1]\nMongoDB connected: test\nPersistent Memory API listening on http://localhost:3013\n\n--- SIMULATED FULL PROCESS RESTART ---\n[RUN 2]\nMongoDB connected: test\nPersistent Memory API listening on http://localhost:3013\n"
+}

@@ -45,7 +45,7 @@ export function createCatalogueTools(catalogue) {
         minRamGB: z
           .number()
           .finite()
-          .positive()
+          .min(1)
           .optional()
           .describe("Minimum RAM in GB (e.g., 16). Excludes products without RAM specs."),
       }),
@@ -82,7 +82,7 @@ export function createCatalogueTools(catalogue) {
           .array(
             z.object({
               productName: z.string().trim().min(1),
-              quantity: z.number().int().positive(),
+              quantity: z.number().int().min(1),
             }),
           )
           .min(1),
