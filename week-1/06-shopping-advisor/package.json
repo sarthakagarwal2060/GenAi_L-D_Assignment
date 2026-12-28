@@ -1,0 +1,20 @@
+{
+  "name": "week-1-06-shopping-advisor",
+  "version": "1.0.0",
+  "description": "AI Shopping Advisor combining internal catalogue tools with external Tavily comparison",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@langchain/google-genai": "^2.3.8",
+    "@langchain/tavily": "^1.2.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "langchain": "^1.6.8",
+    "zod": "^4.6.7"
+  }
+}

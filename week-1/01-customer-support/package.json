@@ -1,0 +1,17 @@
+{
+  "name": "week-1-01-customer-support",
+  "version": "1.0.0",
+  "description": "AI Customer Support Assistant using native @google/genai SDK",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

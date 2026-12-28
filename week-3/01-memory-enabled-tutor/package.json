@@ -1,0 +1,19 @@
+{
+  "name": "week-3-01-memory-enabled-tutor",
+  "version": "1.0.0",
+  "description": "Memory-Enabled Coding Tutor demonstrating stateless vs global Array vs Map memory",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo:stateless": "node src/demos/01-stateless.js",
+    "demo:array": "node src/demos/02-global-array.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@langchain/google-genai": "^2.3.8",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

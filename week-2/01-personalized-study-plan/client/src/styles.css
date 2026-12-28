@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6fa; color: #20283b; font: 15px/1.5 system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button { border: 0; border-radius: 8px; padding: 10px 15px; background: #5144ce; color: white; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary { background: #edf0fa; color: #373b72; }
+button.danger { background: #fff0f0; color: #ad3030; }
+.layout { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+aside { background: #171d31; color: #fff; padding: 28px 20px; display: flex; flex-direction: column; gap: 24px; }
+.brand { font-size: 24px; font-weight: 800; }
+.brand span { color: #a9a2ff; }
+aside small, footer { color: #a9b1c5; font-size: 11px; letter-spacing: 1px; }
+nav { display: grid; gap: 8px; }
+nav button { text-align: left; background: transparent; color: #c9cfe0; }
+nav button.active { background: #38335f; color: white; }
+footer { margin-top: auto; }
+main { padding: 36px; max-width: 1100px; width: 100%; }
+h1 { font-size: 30px; margin: 0 0 18px; }
+h2 { font-size: 19px; margin: 8px 0; }
+p { color: #546078; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+article, .panel { background: white; border: 1px solid #e3e6ef; border-radius: 14px; padding: 22px; }
+.panel { margin-bottom: 20px; }
+.formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+label { display: grid; gap: 6px; font-weight: 600; margin: 10px 0; }
+input, textarea, select { width: 100%; padding: 10px; border: 1px solid #d4d9e4; border-radius: 8px; background: white; color: inherit; }
+textarea { min-height: 110px; resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag { display: inline-block; background: #eeecff; color: #5144ce; padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { background: #fff0f0; color: #a32727; padding: 12px; border-radius: 8px; }
+.success { background: #edf9f1; color: #1f6b3b; padding: 12px; border-radius: 8px; }
+@media (max-width: 720px) { .layout { display: block; } main { padding: 18px; } }
